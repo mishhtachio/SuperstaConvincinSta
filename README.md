@@ -1,7 +1,7 @@
 # Supersta' Convincin' Sta'
 [![Play on itch.io](https://img.shields.io/badge/Play%20on-itch.io-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white)](https://crazygopalans.itch.io/supersta-convincin-sta)
 
-Step into the shoes of a groom determined to marry his beloved. Although, to reach the wedding, you must first travel down the wedding path and convince four key members in a set of Wario-Ware inspired rapid-fire minigames before the fuse runs out.
+Step into the shoes of a dude determined to marry his beloved. Although, to reach the wedding, you must first travel down the wedding path and convince four key members in a set of Wario-Ware inspired rapid-fire minigames before the fuse runs out.
 
 Built with Godot Engine 4.4.
 
