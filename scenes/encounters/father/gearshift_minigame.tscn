@@ -1,0 +1,153 @@
+[gd_scene load_steps=7 format=3 uid="uid://bv8w7e6r5t4y3"]
+
+[ext_resource type="Script" path="res://scripts/encounters/father/gearshift_minigame.gd" id="1_mini"]
+[ext_resource type="Texture2D" path="res://assets/ui/father/gear_bg.png" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/father/gearbox_visual.tscn" id="4_box"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/wario_timer.tscn" id="5_timer"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.09, 0.14, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.5, 0.75)
+corner_detail = 1
+anti_aliasing = false
+
+[node name="GearshiftMinigame" type="Control"]
+custom_minimum_size = Vector2(556, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mini")
+
+[node name="DashboardBg" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GearboxVisual" parent="." instance=ExtResource("4_box")]
+layout_mode = 1
+
+[node name="HUD" type="Panel" parent="."]
+custom_minimum_size = Vector2(544, 24)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HBox" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PhaseLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "PHASE: MEMORIZE"
+
+[node name="TimerLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "MEMO: 3.0s"
+
+[node name="MistakesLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.45, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "MISTAKES: 0/3"
+
+[node name="ProgressLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.98, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "0/4 GEARS"
+
+[node name="SequenceArea" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 28.0
+offset_right = -6.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="PromptBanner" type="Label" parent="SequenceArea"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 15
+text = "MEMORIZE THE GEARS! [3.0s]"
+horizontal_alignment = 1
+
+[node name="TilesContainer" type="HBoxContainer" parent="SequenceArea"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StatusMessage" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -14.0
+offset_right = 160.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.4, 0.95, 0.45, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 20
+text = "ENGINE STARTED! VROOM!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarioTimer" parent="." instance=ExtResource("5_timer")]
+visible = false
+layout_mode = 1

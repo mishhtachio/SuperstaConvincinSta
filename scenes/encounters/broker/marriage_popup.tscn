@@ -1,0 +1,133 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5lp53405t31o"]
+
+[ext_resource type="Script" path="res://scripts/encounters/broker/marriage_popup.gd" id="1_popup"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/broker_popup/popup_window.png" id="3_win"]
+[ext_resource type="Texture2D" path="res://assets/ui/broker_popup/btn_normal.png" id="4_x_norm"]
+[ext_resource type="Texture2D" path="res://assets/ui/broker_popup/btn_pressed.png" id="5_x_press"]
+[ext_resource type="Texture2D" path="res://assets/ui/broker_popup/btn_hover.png" id="6_x_hov"]
+
+[node name="MarriagePopup" type="Control"]
+texture_filter = 1
+custom_minimum_size = Vector2(164, 116)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 164.0
+offset_bottom = 116.0
+script = ExtResource("1_popup")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 164.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("3_win")
+
+[node name="TitleLabel" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 136.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.133333, 0.2, 0.266667, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "BIODATA"
+vertical_alignment = 1
+
+[node name="RealCloseButton" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 142.0
+offset_top = 3.0
+offset_right = 159.0
+offset_bottom = 16.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_x_norm")
+texture_pressed = ExtResource("5_x_press")
+texture_hover = ExtResource("6_x_hov")
+
+[node name="PortraitArea" type="Control" parent="."]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 21.0
+offset_right = 59.0
+offset_bottom = 73.0
+mouse_filter = 2
+
+[node name="PortraitTexture" type="TextureRect" parent="PortraitArea"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InitialsLabel" type="Label" parent="PortraitArea"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.2, 0.2, 0.28, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "SK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoVBox" type="VBoxContainer" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = 24.0
+offset_right = 154.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="NameLabel" type="Label" parent="InfoVBox"]
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(0.133333, 0.12549, 0.203922, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "Candidate Name"
+clip_text = true
+
+[node name="BioLabel" type="Label" parent="InfoVBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(90, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.290196, 0.270588, 0.352941, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+text = "Software Engg. 28 yrs. Settled in Bangalore. High package."
+autowrap_mode = 2
+clip_text = true
+
+[node name="FakeCloseButton" type="Button" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = 86.0
+offset_right = 152.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 11
+text = "[X] Accept Profile"

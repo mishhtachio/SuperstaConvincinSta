@@ -1,0 +1,25 @@
+# Godot 4+ cache and imported files
+.godot/
+
+# Godot-specific exports / builds
+*.translation
+*.pck
+*.apk
+*.aab
+*.exe
+*.zip
+builds/
+exports/
+addons/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Editor and IDE metadata
+.idea/
+.vscode/
+*.swp
+*~

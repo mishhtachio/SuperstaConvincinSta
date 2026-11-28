@@ -1,0 +1,89 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbomb_timer_uid"]
+
+[ext_resource type="Script" path="res://scripts/encounters/components/wario_timer.gd" id="1_timer"]
+[ext_resource type="Texture2D" path="res://assets/ui/timer/bomb.png" id="2_bomb"]
+[ext_resource type="Texture2D" path="res://assets/ui/timer/wire.png" id="3_wire"]
+[ext_resource type="Texture2D" path="res://assets/ui/timer/flame.png" id="4_flame"]
+[ext_resource type="Texture2D" path="res://assets/ui/timer/explosion.png" id="5_exp"]
+[ext_resource type="Texture2D" path="res://assets/ui/timer/num_3.png" id="6_num"]
+
+[node name="WarioTimer" type="Control"]
+custom_minimum_size = Vector2(520, 66)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -68.0
+offset_right = -12.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_timer")
+
+[node name="VisualRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 380.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="BombRect" type="TextureRect" parent="VisualRoot"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 14.0
+offset_right = 50.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("2_bomb")
+
+[node name="NumberRect" type="TextureRect" parent="VisualRoot"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_right = 31.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("6_num")
+
+[node name="WireContainer" type="Control" parent="VisualRoot"]
+clip_contents = true
+layout_mode = 0
+offset_left = 50.0
+offset_top = 14.0
+offset_right = 355.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="WireRect" type="TextureRect" parent="VisualRoot/WireContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 305.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = ExtResource("3_wire")
+stretch_mode = 1
+
+[node name="FlameRect" type="TextureRect" parent="VisualRoot"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 355.0
+offset_top = 14.0
+offset_right = 405.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("4_flame")
+
+[node name="ExplosionRect" type="TextureRect" parent="VisualRoot"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 7.0
+offset_top = 14.0
+offset_right = 57.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("5_exp")

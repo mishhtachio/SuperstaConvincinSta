@@ -1,0 +1,92 @@
+[gd_scene load_steps=5 format=3 uid="uid://nms3hy1iqi7p"]
+
+[ext_resource type="Script" path="res://scripts/encounters/broker/broker_minigame.gd" id="1_mini"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/broker_popup/desktop_bg.png" id="3_bg"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/wario_timer.tscn" id="4_wario_timer"]
+
+[node name="BrokerMinigame" type="Control"]
+custom_minimum_size = Vector2(556, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mini")
+
+[node name="DesktopBg" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HUD" type="Control" parent="."]
+custom_minimum_size = Vector2(556, 26)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HUDBackground" type="ColorRect" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.14, 0.55)
+
+[node name="HBox" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "PROFILES: 0/5"
+
+[node name="MistakesLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.4, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "MISTAKES: 0"
+
+[node name="PopupContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WarioTimer" parent="." instance=ExtResource("4_wario_timer")]
+layout_mode = 1

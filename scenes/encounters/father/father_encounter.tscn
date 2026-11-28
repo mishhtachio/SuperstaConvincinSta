@@ -1,0 +1,255 @@
+[gd_scene load_steps=16 format=3 uid="uid://dfupovqqiy3j5"]
+
+[ext_resource type="Script" path="res://scripts/encounters/father/father_encounter.gd" id="1_encounter"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/encounter_dialogue_bar.tscn" id="2_bar"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/convince_meter.tscn" id="3_meter"]
+[ext_resource type="Texture2D" path="res://assets/ui/encounter_main_window.png" id="3_uluxb"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/father/gearshift_minigame.tscn" id="4_gearshift"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="5_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/instructions_overlay.png" id="6_overlay"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_start.png" id="7_btn_start"]
+[ext_resource type="Texture2D" path="res://assets/ui/failure_overlay.png" id="8_fail_overlay"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mini_frame"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_start_btn_hover"]
+texture = ExtResource("7_btn_start")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(1.15, 1.15, 1.15, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_start_btn_pressed"]
+texture = ExtResource("7_btn_start")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_start_btn"]
+texture = ExtResource("7_btn_start")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inst_btn_hover"]
+bg_color = Color(0.25, 0.3, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.88, 0.45, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inst_btn"]
+bg_color = Color(0.18, 0.22, 0.32, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.75, 0.3, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[node name="FatherEncounter" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_encounter")
+minigame_scene = ExtResource("4_gearshift")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterMinigameArea" type="Panel" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 70.0
+offset_top = 96.0
+offset_right = 626.0
+offset_bottom = 346.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mini_frame")
+
+[node name="MinigameContainer" type="Control" parent="CenterMinigameArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Main-window" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(320, 180)
+scale = Vector2(2, 2)
+texture = ExtResource("3_uluxb")
+
+[node name="TopDialogueBar" parent="." instance=ExtResource("2_bar")]
+layout_mode = 1
+dialogue_font_size = 18
+
+[node name="LeftConvinceMeter" parent="." instance=ExtResource("3_meter")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 96.0
+offset_right = 56.0
+offset_bottom = 344.0
+
+[node name="InstructionsOverlay" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_overlay")
+
+[node name="VBox" type="VBoxContainer" parent="InstructionsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = 18.0
+offset_right = -42.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="InstructionsOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 24
+text = "SHIFT THE GEARS!"
+horizontal_alignment = 1
+
+[node name="DescLabel" type="Label" parent="InstructionsOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 17
+text = "Memorize the gear sequence, then shift the stick through the exact pattern before time runs out!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ControlsLabel" type="Label" parent="InstructionsOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 17
+text = "CONTROLS:
+Press 1, 2, 3, 4, 5 for Gears • Press R for Reverse"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="InstructionsOverlay/VBox"]
+custom_minimum_size = Vector2(80, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_start_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_start_btn_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_start_btn")
+text = "START"
+
+[node name="FailureChoiceOverlay" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -40.0
+offset_right = 180.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_fail_overlay")
+
+[node name="VBox" type="VBoxContainer" parent="FailureChoiceOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 14.0
+offset_right = -36.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="FailureChoiceOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 22
+text = "FATHER IS DONE WITH YOU!"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="FailureChoiceOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 14
+text = "Father was not convinced. What would you like to do?"
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="FailureChoiceOverlay/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="FailureChoiceOverlay/VBox/HBox"]
+custom_minimum_size = Vector2(80, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/hover = SubResource("StyleBoxTexture_start_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_start_btn_pressed")
+theme_override_styles/normal = SubResource("StyleBoxTexture_start_btn")
+text = "RETRY"
+
+[node name="ReturnMapButton" type="Button" parent="FailureChoiceOverlay/VBox/HBox"]
+custom_minimum_size = Vector2(80, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/hover = SubResource("StyleBoxFlat_inst_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inst_btn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_inst_btn")
+text = "MAP"

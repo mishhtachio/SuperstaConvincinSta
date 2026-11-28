@@ -1,0 +1,138 @@
+[gd_scene load_steps=7 format=3 uid="uid://bo0nbapnghvpi"]
+
+[ext_resource type="Script" path="res://scripts/encounters/mother/laundry_minigame.gd" id="1_mini"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/mother/ironing_bg_extended_2x.png" id="3_bg"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/wario_timer.tscn" id="4_timer"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.09, 0.14, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.5, 0.75)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bed"]
+
+[node name="LaundryMinigame" type="Control"]
+custom_minimum_size = Vector2(556, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mini")
+
+[node name="TableBackground" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HUD" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 550.0
+offset_bottom = 28.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HBox" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "FOLD THE LAUNDRY!"
+vertical_alignment = 1
+
+[node name="QueueLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "CLOTHES LEFT: 3 / 3"
+vertical_alignment = 1
+
+[node name="FoldedLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.95, 0.55, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "FOLDED: 0"
+vertical_alignment = 1
+
+[node name="MistakesLabel" type="Label" parent="HUD/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "MISTAKES: 0 / 8"
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD/HBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "TIME: 7.00s"
+vertical_alignment = 1
+
+[node name="BedArea" type="Panel" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 6.0
+offset_top = 30.0
+offset_right = 550.0
+offset_bottom = 242.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_bed")
+
+[node name="FoldedStack" type="TextureRect" parent="BedArea"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 468.0
+offset_top = 86.0
+offset_right = 532.0
+offset_bottom = 144.0
+pivot_offset = Vector2(32, 29)
+mouse_filter = 2
+
+[node name="ClothesContainer" type="Control" parent="BedArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WarioTimer" parent="." instance=ExtResource("4_timer")]
+layout_mode = 1

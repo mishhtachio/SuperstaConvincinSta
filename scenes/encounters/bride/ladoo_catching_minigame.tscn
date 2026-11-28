@@ -1,0 +1,140 @@
+[gd_scene load_steps=9 format=3 uid="uid://d38k3dkp8mgfe"]
+
+[ext_resource type="Script" path="res://scripts/encounters/bride/ladoo_catching_minigame.gd" id="1_mini"]
+[ext_resource type="Texture2D" path="res://assets/ui/brother/brother level bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/brother/brother smirk.png" id="3_bro"]
+[ext_resource type="Texture2D" path="res://assets/ui/brother/brother level hand left.png" id="4_hand"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="5_font"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/wario_timer.tscn" id="6_timer"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_palm"]
+size = Vector2(46, 22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.08, 0.09, 0.14, 0.75)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.38, 0.5, 0.75)
+corner_detail = 1
+anti_aliasing = false
+
+[node name="LadooCatchingMinigame" type="Control"]
+custom_minimum_size = Vector2(556, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mini")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ItemsContainer" type="Node2D" parent="."]
+
+[node name="BrotherActor" type="Node2D" parent="."]
+position = Vector2(278, 24)
+
+[node name="BrotherSprite" type="Sprite2D" parent="BrotherActor"]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_bro")
+
+[node name="PlayerCatcher" type="Area2D" parent="."]
+position = Vector2(278, 188)
+collision_mask = 2
+
+[node name="HandSprite" type="Sprite2D" parent="PlayerCatcher"]
+texture_filter = 1
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("4_hand")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCatcher"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_palm")
+
+[node name="HUD" type="Control" parent="."]
+custom_minimum_size = Vector2(556, 24)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+
+[node name="Panel" type="Panel" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="SweetsLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 95.0
+offset_top = -10.0
+offset_right = 230.0
+offset_bottom = 10.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 16
+text = "SWEETS: 0 / 6"
+vertical_alignment = 1
+
+[node name="HitsLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -10.0
+offset_right = -95.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 16
+text = "HITS: 0 / 3"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 36.0
+offset_right = 150.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 20
+text = "+1 DELICIOUS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WarioTimer" parent="." instance=ExtResource("6_timer")]
+layout_mode = 1
+offset_top = -24.0

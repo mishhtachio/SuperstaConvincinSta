@@ -1,0 +1,301 @@
+[gd_scene load_steps=8 format=3 uid="uid://dowj6lpaih8bw"]
+
+[ext_resource type="Script" path="res://scripts/encounters/components/encounter_dialogue_bar.gd" id="1_bar"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="2_font"]
+[ext_resource type="PackedScene" path="res://scenes/encounters/components/heart_container.tscn" id="3_hearts"]
+[ext_resource type="Texture2D" path="res://assets/ui/speech_bubble.png" id="4_bubble"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opp_bubble"]
+bg_color = Color(0.1, 0.11, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.75, 0.3, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_round"]
+bg_color = Color(0.0588235, 0.0705882, 0.101961, 0)
+border_color = Color(0.6, 0.6, 0.7, 0.6)
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_bubble"]
+bg_color = Color(0.1, 0.11, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.85, 1, 1)
+corner_detail = 1
+anti_aliasing = false
+
+[node name="EncounterDialogueBar" type="Control"]
+custom_minimum_size = Vector2(640, 88)
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_bar")
+bubble_texture = ExtResource("4_bubble")
+
+[node name="OpponentSection" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 84.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Portrait" type="ColorRect" parent="OpponentSection"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0, 0, 0, 0)
+
+[node name="InitialsLabel" type="Label" parent="OpponentSection/Portrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "BU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="OpponentSection/Portrait"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="OpponentSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "Broker"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OpponentBubble" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 6.0
+offset_right = 286.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_opp_bubble")
+
+[node name="BackgroundTexture" type="TextureRect" parent="OpponentBubble"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bubble")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="OpponentBubble"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="OpponentBubble/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="OpponentBubble/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.1, 0.11, 0.16, 1)
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Dialogue..."
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ContinueIndicator" type="Label" parent="OpponentBubble/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.28, 0.38, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 11
+text = "▼"
+horizontal_alignment = 2
+
+[node name="CenterHeader" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_top = 27.0
+offset_right = 34.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_round")
+
+[node name="VBox" type="VBoxContainer" parent="CenterHeader"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="RoundLabel" type="Label" parent="CenterHeader/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "ROUND 1 / 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeartContainer" parent="CenterHeader/VBox" instance=ExtResource("3_hearts")]
+layout_mode = 2
+
+[node name="PlayerBubble" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 6.0
+offset_right = 580.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_player_bubble")
+
+[node name="BackgroundTexture" type="TextureRect" parent="PlayerBubble"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_bubble")
+expand_mode = 1
+stretch_mode = 6
+flip_h = true
+
+[node name="Margin" type="MarginContainer" parent="PlayerBubble"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -22.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PlayerBubble/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="PlayerBubble/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.1, 0.11, 0.16, 1)
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Dialogue..."
+scroll_active = false
+autowrap_mode = 2
+
+[node name="ContinueIndicator" type="Label" parent="PlayerBubble/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.28, 0.38, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 11
+text = "▼"
+horizontal_alignment = 2
+
+[node name="PlayerSection" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 574.0
+offset_top = 6.0
+offset_right = 634.0
+offset_bottom = 84.0
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="Portrait" type="ColorRect" parent="PlayerSection"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0, 0, 0, 0)
+
+[node name="InitialsLabel" type="Label" parent="PlayerSection/Portrait"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.04, 0.1, 0.15, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22
+text = "YOU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="PlayerSection/Portrait"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NameLabel" type="Label" parent="PlayerSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "You"
+horizontal_alignment = 1

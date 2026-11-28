@@ -1,0 +1,151 @@
+[gd_scene load_steps=17 format=3 uid="uid://8xiet25tkb0g"]
+
+[ext_resource type="Script" path="res://scripts/map/level_map.gd" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/background/map_base.png" id="2_pwdj6"]
+[ext_resource type="Script" path="res://scripts/map/map_opponent.gd" id="3_opp"]
+[ext_resource type="Script" path="res://scripts/map/map_wedding_hall.gd" id="4_hall"]
+[ext_resource type="Texture2D" path="res://assets/ui/circle piece.png" id="4_pwdj6"]
+[ext_resource type="FontFile" path="res://assets/fonts/kenney_pixel.ttf" id="5_font"]
+[ext_resource type="Texture2D" path="res://assets/characters/mother/mom mini.png" id="6_mom_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/broker/broker.png" id="7_broker_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/father/dad.png" id="8_dad_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/bride/bride.png" id="9_8hdh5"]
+[ext_resource type="Texture2D" path="res://assets/characters/broker/broker_convinced.png" id="10_broker_conv"]
+[ext_resource type="Texture2D" path="res://assets/characters/mother/mom_convinced.png" id="11_mom_conv"]
+[ext_resource type="Texture2D" path="res://assets/characters/father/dad_convinced.png" id="12_dad_conv"]
+[ext_resource type="Texture2D" path="res://assets/characters/bride/bride_convinced.png" id="13_bride_conv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_opp"]
+radius = 31.0161
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1at8o"]
+radius = 29.0689
+
+[node name="LevelMap" type="Node2D"]
+script = ExtResource("1_map")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_pwdj6")
+centered = false
+metadata/_edit_lock_ = true
+
+[node name="Opponents" type="Node2D" parent="."]
+
+[node name="Broker" type="Area2D" parent="Opponents"]
+position = Vector2(170, 235)
+script = ExtResource("3_opp")
+placeholder_color = Color(0.95, 0.75, 0.3, 1)
+convinced_texture = ExtResource("10_broker_conv")
+
+[node name="CirclePiece" type="Sprite2D" parent="Opponents/Broker"]
+position = Vector2(-8, 34)
+scale = Vector2(1.21875, 1.21875)
+texture = ExtResource("4_pwdj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponents/Broker"]
+texture_filter = 1
+position = Vector2(-8, 7)
+scale = Vector2(2.375, 2.375)
+texture = ExtResource("7_broker_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Opponents/Broker"]
+position = Vector2(-9, 10)
+shape = SubResource("CircleShape2D_opp")
+
+[node name="Mother" type="Area2D" parent="Opponents"]
+position = Vector2(390, 240)
+script = ExtResource("3_opp")
+opponent_id = "mother"
+display_name = "Bride's Mother"
+placeholder_color = Color(0.85, 0.45, 0.85, 1)
+convinced_texture = ExtResource("11_mom_conv")
+
+[node name="CirclePiece" type="Sprite2D" parent="Opponents/Mother"]
+position = Vector2(74, 25)
+scale = Vector2(1.19531, 1.17969)
+texture = ExtResource("4_pwdj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponents/Mother"]
+texture_filter = 1
+position = Vector2(74.5, -1.5)
+scale = Vector2(2.40625, 2.40625)
+texture = ExtResource("6_mom_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Opponents/Mother"]
+position = Vector2(73.5, 2.5)
+shape = SubResource("CircleShape2D_opp")
+
+[node name="Father" type="Area2D" parent="Opponents"]
+position = Vector2(490, 150)
+script = ExtResource("3_opp")
+opponent_id = "father"
+display_name = "Bride's Father"
+placeholder_color = Color(0.9, 0.35, 0.35, 1)
+convinced_texture = ExtResource("12_dad_conv")
+
+[node name="CirclePiece" type="Sprite2D" parent="Opponents/Father"]
+position = Vector2(-25, -39)
+scale = Vector2(1.21875, 1.21875)
+texture = ExtResource("4_pwdj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Opponents/Father"]
+texture_filter = 1
+position = Vector2(-25.5, -65.5)
+scale = Vector2(2.46875, 2.46875)
+texture = ExtResource("8_dad_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Opponents/Father"]
+position = Vector2(-24, -63)
+shape = SubResource("CircleShape2D_opp")
+
+[node name="Bride" type="Area2D" parent="."]
+position = Vector2(580, 150)
+script = ExtResource("4_hall")
+convinced_texture = ExtResource("13_bride_conv")
+
+[node name="CirclePiece" type="Sprite2D" parent="Bride"]
+position = Vector2(-421, -45)
+scale = Vector2(1.24219, 1.24219)
+texture = ExtResource("4_pwdj6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bride"]
+position = Vector2(-421.188, -69.1875)
+scale = Vector2(2.23828, 2.23828)
+texture = ExtResource("9_8hdh5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bride"]
+position = Vector2(-422.375, -67)
+shape = SubResource("CircleShape2D_1at8o")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LevelTitle" type="Label" parent="UI"]
+offset_left = 227.0
+offset_top = 8.0
+offset_right = 426.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(1, 0.831373, 0.690196, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 36
+text = "THE WEDDING PATH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InteractionPrompt" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -36.0
+offset_right = -24.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 22
+text = "Target: Confront Broker Uncle along the wedding path."
+horizontal_alignment = 1

@@ -1,0 +1,132 @@
+[gd_scene load_steps=3 format=3 uid="uid://convince_meter_scene"]
+
+[ext_resource type="Script" path="res://scripts/encounters/components/convince_meter.gd" id="1_meter"]
+[ext_resource type="Texture2D" path="res://assets/ui/convince_meter_tile.png" id="2_tile"]
+
+[node name="ConvinceMeter" type="Control"]
+custom_minimum_size = Vector2(44, 248)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 44.0
+offset_bottom = 248.0
+mouse_filter = 2
+script = ExtResource("1_meter")
+
+[node name="TilesContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tile0" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 222.0
+offset_right = 41.0
+offset_bottom = 246.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile1" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 198.0
+offset_right = 41.0
+offset_bottom = 222.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile2" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 174.0
+offset_right = 41.0
+offset_bottom = 198.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile3" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 150.0
+offset_right = 41.0
+offset_bottom = 174.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile4" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 126.0
+offset_right = 41.0
+offset_bottom = 150.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile5" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 102.0
+offset_right = 41.0
+offset_bottom = 126.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile6" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 78.0
+offset_right = 41.0
+offset_bottom = 102.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile7" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 54.0
+offset_right = 41.0
+offset_bottom = 78.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile8" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 30.0
+offset_right = 41.0
+offset_bottom = 54.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
+
+[node name="Tile9" type="TextureRect" parent="TilesContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 41.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("2_tile")
+expand_mode = 1
