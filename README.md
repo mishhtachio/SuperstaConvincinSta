@@ -1,14 +1,8 @@
 # Supersta' Convincin' Sta'
 
-Step into the shoes of a groom determined to marry his beloved. Although, to reach the wedding, you must first travel down the wedding path and convince four key members in a set of rapid-fire minigames before the fuse runs out.
+Step into the shoes of a groom determined to marry his beloved. Although, to reach the wedding, you must first travel down the wedding path and convince four key members in a set of Wario-Ware inspired rapid-fire minigames before the fuse runs out.
 
 Built with Godot Engine 4.4.
-
-## Overview
-
-In **Supersta' Convincin' Sta'**, you play as a determined groom on a mission to marry the love of his life. Before the wedding can happen, you must walk "The Wedding Path" and win over her skeptical family members through rapid-fire, WarioWare-inspired mini-challenges.
-
-Convince the Broker Uncle, Mother, Father, and the Bride along the way to earn their blessings and make it to the wedding stage.
 
 ## The Encounters
 
